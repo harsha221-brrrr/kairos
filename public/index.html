@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Kairos — Academic study assistant</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Kairos home">
+          <span class="mark" aria-hidden="true">K</span>
+          <span>kairos</span>
+        </a>
+        <div class="model-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>LOCAL TUTOR</span>
+          <strong id="model-name">gemma3:4b</strong>
+        </div>
+      </header>
+
+      <main class="chat-layout">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">YOUR PERSONAL STUDY PARTNER</p>
+          <h1 id="page-title">Learn it deeply.<br><span>Remember it longer.</span></h1>
+          <p class="intro-copy">Get clear explanations, guided practice, quick quizzes, and study tools that help you understand—not just memorize.</p>
+          <div class="intro-rule"></div>
+          <p class="privacy-note"><span aria-hidden="true">◎</span> Powered by Ollama on your machine. Your prompts stay local.</p>
+        </section>
+
+        <section class="chat-card" aria-label="Study with Kairos">
+          <div class="chat-heading">
+            <div class="assistant-avatar" aria-hidden="true">K</div>
+            <div>
+              <h2>Kairos study tutor</h2>
+              <p>Understand the why, then practice it</p>
+            </div>
+            <button class="reset-button" id="reset-chat" type="button" aria-label="Start a new chat" title="Start a new chat">
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+
+          <div class="study-mode-picker" id="study-mode-picker" role="group" aria-label="Choose a study mode">
+            <button type="button" class="mode-button active" data-mode="tutor" aria-pressed="true">Tutor</button>
+            <button type="button" class="mode-button" data-mode="explain" aria-pressed="false">Explain</button>
+            <button type="button" class="mode-button" data-mode="quiz" aria-pressed="false">Quiz me</button>
+            <button type="button" class="mode-button" data-mode="practice" aria-pressed="false">Practice</button>
+            <button type="button" class="mode-button" data-mode="study_plan" aria-pressed="false">Study plan</button>
+            <button type="button" class="mode-button" data-mode="flashcards" aria-pressed="false">Flashcards</button>
+          </div>
+          <p class="mode-description" id="mode-description">Ask a question or tell Kairos what you’re studying.</p>
+
+          <div class="conversation" id="conversation" aria-live="polite" aria-relevant="additions text">
+            <article class="message assistant-message">
+              <div class="message-avatar" aria-hidden="true">K</div>
+              <div class="message-content">
+                <p>Hi, I’m Kairos. What are you studying? Pick a mode above, then we’ll work through it together—one clear step at a time.</p>
+                <time>JUST NOW</time>
+              </div>
+            </article>
+          </div>
+
+          <div class="suggestions" id="suggestions" aria-label="Suggested study prompts">
+          </div>
+
+          <div class="error-message" id="error-message" role="alert" hidden></div>
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message-input">Your study question</label>
+            <textarea id="message-input" name="message" rows="1" maxlength="4000" placeholder="Ask about a topic, problem, or exam..." required></textarea>
+            <button class="send-button" id="send-button" type="submit" aria-label="Send message" title="Send message">
+              <span aria-hidden="true">↑</span>
+            </button>
+          </form>
+          <p class="input-hint">Enter to send · Shift + Enter for a new line</p>
+        </section>
+      </main>
+      <footer class="footer"><span>KAIROS</span><span>Understand it. Practice it. Own it.</span></footer>
+    </div>
+  </body>
+</html>
